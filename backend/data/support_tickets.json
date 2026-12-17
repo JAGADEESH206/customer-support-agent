@@ -1,0 +1,60 @@
+{
+  "tickets": [
+    {
+      "id": "ticket_001",
+      "customer_email": "acme-corp@example.com",
+      "created_at": "2024-01-15T10:30:00Z",
+      "query": "I'm getting a 500 error when I try to upload files larger than 10MB",
+      "resolution": "For files larger than 10MB, use the multipart upload endpoint. Here's the curl command to try...",
+      "status": "resolved",
+      "tags": ["error", "upload", "500"]
+    },
+    {
+      "id": "ticket_002",
+      "customer_email": "acme-corp@example.com",
+      "created_at": "2024-01-16T14:22:00Z",
+      "query": "API rate limit exceeded - what's the limit?",
+      "resolution": "Our current limit is 100 requests per minute. For higher volumes, you can request a quota increase through your account dashboard.",
+      "status": "resolved",
+      "tags": ["rate_limit", "api", "quota"]
+    },
+    {
+      "id": "ticket_003",
+      "customer_email": "beta-systems@example.com",
+      "created_at": "2024-01-17T09:15:00Z",
+      "query": "Webhook endpoint returning 400 Bad Request",
+      "resolution": "Check that your webhook payload includes the 'event_type' field and matches the expected schema. See API docs section 4.2.",
+      "status": "resolved",
+      "tags": ["webhook", "400", "schema"]
+    },
+    {
+      "id": "ticket_004",
+      "customer_email": "gamma-tech@example.com",
+      "created_at": "2024-01-18T16:45:00Z",
+      "query": "OAuth token expired unexpectedly",
+      "resolution": "Enable refresh_token_grant in your app settings. Tokens will automatically refresh when they expire.",
+      "status": "resolved",
+      "tags": ["oauth", "token", "expired"]
+    }
+  ],
+  "resolutions": [
+    {
+      "issue_type": "file_too_large",
+      "solution": "Using multipart upload with 10MB chunks resolved the issue for most users",
+      "success_rate": 0.92,
+      "tested_by": "agent_v1"
+    },
+    {
+      "issue_type": "rate_limit",
+      "solution": "Increasing quota through account dashboard resolves rate limiting concerns",
+      "success_rate": 0.88,
+      "tested_by": "agent_v1"
+    },
+    {
+      "issue_type": "webhook_400",
+      "solution": "Validating payload schema against API spec catches 95% of errors",
+      "success_rate": 0.95,
+      "tested_by": "agent_v2"
+    }
+  ]
+}
